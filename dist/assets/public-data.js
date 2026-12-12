@@ -26,7 +26,7 @@ function renderPublicCalendar(){
     const title=events.map(event=>event.title).join(', ');
     cells.push(`<span class="calendar-day${events.length?' has-event':''}" ${title?`title="${publicEscape(title)}"`:''}><b>${day}</b>${events.length?`<i></i><small>${publicEscape(events[0].title)}</small>`:''}</span>`);
   }
-  calendar.innerHTML=`<article class="public-month"><header class="calendar-toolbar"><button type="button" data-calendar-prev aria-label="Ver mês anterior">←</button><h3>${publicMonths[publicState.month]} <span>${publicState.year}</span></h3><button type="button" data-calendar-next aria-label="Ver próximo mês">→</button></header><div class="week-row">${weekDays.map(day=>`<span>${day}</span>`).join('')}</div><div class="month-grid">${cells.join('')}</div></article>`;
+  calendar.innerHTML=`<article class="public-month"><header class="calendar-toolbar"><button type="button" data-calendar-prev aria-label="Ver mês anterior"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(180 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></button><h3>${publicMonths[publicState.month]} <span>${publicState.year}</span></h3><button type="button" data-calendar-next aria-label="Ver próximo mês"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(0 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></button></header><div class="week-row">${weekDays.map(day=>`<span>${day}</span>`).join('')}</div><div class="month-grid">${cells.join('')}</div></article>`;
   calendar.querySelector('[data-calendar-prev]').addEventListener('click',()=>changePublicMonth(-1));
   calendar.querySelector('[data-calendar-next]').addEventListener('click',()=>changePublicMonth(1));
 }
@@ -46,7 +46,16 @@ function renderPublicPartners(){
   adaptPartnerLogos(track);
   movePartners(0);
 }
-function movePartners(delta){const track=document.querySelector('[data-public-partners]');const cards=[...track.querySelectorAll('.public-partner-card')];if(!cards.length)return;publicState.partnerIndex=Math.max(0,Math.min(cards.length-1,publicState.partnerIndex+delta));const gap=parseFloat(getComputedStyle(track).gap)||0;track.style.transform=`translate3d(${-publicState.partnerIndex*(cards[0].getBoundingClientRect().width+gap)}px,0,0)`}
+function movePartners(delta){
+  const track=document.querySelector('[data-public-partners]');
+  const cards=[...track.querySelectorAll('.public-partner-card')];
+  if(!cards.length)return;
+  const limit=track.scrollWidth-track.clientWidth;
+  const last=cards.findIndex(card=>card.offsetLeft-cards[0].offsetLeft>=limit-1);
+  publicState.partnerIndex=Math.max(0,Math.min(last<0?cards.length-1:last,publicState.partnerIndex+delta));
+  const offset=cards[publicState.partnerIndex].offsetLeft-cards[0].offsetLeft;
+  track.style.transform='translate3d('+(-Math.min(offset,limit))+'px,0,0)';
+}
 
 function renderTestimonials(){
   const carousel=document.querySelector('.testimonial-carousel');const track=carousel.querySelector('.story-track');const dots=carousel.querySelector('.carousel-dots');
@@ -58,7 +67,7 @@ function renderTestimonials(){
 }
 function updateTestimonials(index){
   const carousel=document.querySelector('.testimonial-carousel');const track=carousel.querySelector('.story-track');const slides=[...track.querySelectorAll('.story-card')];const dots=[...carousel.querySelectorAll('.carousel-dots button')];if(!slides.length)return;
-  publicState.testimonialIndex=(index+slides.length)%slides.length;const gap=parseFloat(getComputedStyle(track).gap)||0;track.style.transform=`translate3d(${-publicState.testimonialIndex*(slides[0].getBoundingClientRect().width+gap)}px,0,0)`;
+  publicState.testimonialIndex=(index+slides.length)%slides.length;const offset=slides[publicState.testimonialIndex].offsetLeft-slides[0].offsetLeft;track.style.transform="translate3d("+(-offset)+"px,0,0)";
   slides.forEach((slide,i)=>{slide.classList.toggle('is-current',i===publicState.testimonialIndex);slide.setAttribute('aria-hidden',i===publicState.testimonialIndex?'false':'true')});dots.forEach((dot,i)=>{dot.classList.toggle('active',i===publicState.testimonialIndex);dot.toggleAttribute('aria-current',i===publicState.testimonialIndex)});
   carousel.querySelector('.carousel-count').innerHTML=`<span>${String(publicState.testimonialIndex+1).padStart(2,'0')}</span> / ${String(slides.length).padStart(2,'0')}`;
 }
@@ -76,3 +85,20 @@ fetch('/api/public-data').then(async response=>{if(!response.ok)throw new Error(
   const years=new Set([new Date().getFullYear()-1,new Date().getFullYear(),new Date().getFullYear()+1,...publicState.events.map(event=>publicDate(event.startDate).getFullYear())]);const select=document.querySelector('[data-public-year]');select.innerHTML=[...years].sort().map(year=>`<option value="${year}">${year}</option>`).join('');select.value=String(publicState.year);select.addEventListener('change',()=>{publicState.year=Number(select.value);renderPublicCalendar()});
   renderPublicCalendar();renderPublicPartners();renderTestimonials();
 }).catch(()=>{document.querySelector('[data-public-calendar]').innerHTML='<p class="data-error">A programação está temporariamente indisponível.</p>'});
+
+function enableSwipe(selector,move){
+  const viewport=document.querySelector(selector);
+  let start;
+  viewport.addEventListener('touchstart',event=>{
+    start=event.touches.length===1?event.touches[0]:null;
+  },{passive:true});
+  viewport.addEventListener('touchend',event=>{
+    if(!start)return;
+    const end=event.changedTouches[0];
+    const dx=end.clientX-start.clientX;
+    if(Math.abs(dx)>45 && Math.abs(dx)>1.5*Math.abs(end.clientY-start.clientY))move(dx<0?1:-1);
+    start=null;
+  },{passive:true});
+}
+enableSwipe('.public-partner-viewport',movePartners);
+enableSwipe('.story-viewport',delta=>updateTestimonials(publicState.testimonialIndex+delta));

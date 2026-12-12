@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="assets/event-promo-position.css">
   <link rel="stylesheet" href="assets/ui-refinements.css">
   <link rel="stylesheet" href="assets/site-navigation-auth.css">
+  <link rel="stylesheet" href="assets/carousels.css">
 </head>
 <body>
   <canvas id="three-stage" aria-hidden="true"></canvas>
@@ -40,20 +41,20 @@
         <button class="site-nav-close" type="button" data-site-nav-close aria-label="Fechar menu">×</button>
       </div>
       <p class="site-nav-label"><span>Menu</span><strong>Navegue pela Fonte</strong></p>
-      <a class="site-nav-home" href="#inicio"><span class="nav-index">01</span><span>Início</span><span class="nav-arrow" aria-hidden="true">↗</span></a>
-      <a href="#missao"><span class="nav-index">02</span><span>Missão</span><span class="nav-arrow" aria-hidden="true">↗</span></a>
-      <a href="#jornada"><span class="nav-index">03</span><span>Jornada</span><span class="nav-arrow" aria-hidden="true">↗</span></a>
-      <a href="#movimento"><span class="nav-index">04</span><span>Movimento</span><span class="nav-arrow" aria-hidden="true">↗</span></a>
-      <a href="#programacao"><span class="nav-index">05</span><span>Programação</span><span class="nav-arrow" aria-hidden="true">↗</span></a>
-      <a href="#parceiros"><span class="nav-index">06</span><span>Parceiros</span><span class="nav-arrow" aria-hidden="true">↗</span></a>
-      <a href="#depoimentos"><span class="nav-index">07</span><span>Depoimentos</span><span class="nav-arrow" aria-hidden="true">↗</span></a>
-      <a class="site-nav-partner" href="/cadastro.html"><span>Ser Parceiro</span><span class="nav-partner-arrow" aria-hidden="true">↗</span></a>
+      <a class="site-nav-home" href="#inicio"><span class="nav-index">01</span><span>Início</span><span class="nav-arrow" aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></a>
+      <a href="#missao"><span class="nav-index">02</span><span>Missão</span><span class="nav-arrow" aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></a>
+      <a href="#jornada"><span class="nav-index">03</span><span>Jornada</span><span class="nav-arrow" aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></a>
+      <a href="#movimento"><span class="nav-index">04</span><span>Movimento</span><span class="nav-arrow" aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></a>
+      <a href="#programacao"><span class="nav-index">05</span><span>Programação</span><span class="nav-arrow" aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></a>
+      <a href="#parceiros"><span class="nav-index">06</span><span>Parceiros</span><span class="nav-arrow" aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></a>
+      <a href="#depoimentos"><span class="nav-index">07</span><span>Depoimentos</span><span class="nav-arrow" aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></a>
+      <a class="site-nav-partner" href="/cadastro.html"><span>Ser Parceiro</span><span class="nav-partner-arrow" aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></a>
     </nav>
     <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">
       <span></span><span></span><span></span>
     </button>
     <button class="access-trigger" type="button" aria-label="Exibir acesso" aria-expanded="false" aria-controls="access-modal">
-      <span class="access-label">Acessar</span><span class="access-arrow" aria-hidden="true">↗</span>
+      <span class="access-label">Acessar</span><span class="access-arrow" aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span>
     </button>
   </header>
 
@@ -70,10 +71,10 @@
           <span class="password-field"><input type="password" name="senha" autocomplete="current-password" placeholder="Sua senha" required><button class="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></span>
         </label>
         <a class="password-reset-link" href="#redefinir-senha">Esqueci minha senha</a>
-        <button class="access-submit" type="submit"><span class="access-submit-label">Entrar</span><span aria-hidden="true">→</span></button>
+        <button class="access-submit" type="submit"><span class="access-submit-label">Entrar</span><span aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(0 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></button>
         <p class="access-status" aria-live="polite"></p>
       </form>
-      <div class="partner-login-cta"><span>Ainda não faz parte?</span><a href="/cadastro.html">Ser Parceiro <span aria-hidden="true">↗</span></a></div>
+      <div class="partner-login-cta"><span>Ainda não faz parte?</span><a href="/cadastro.html">Ser Parceiro <span aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></a></div>
     </div>
   </dialog>
 
@@ -87,8 +88,8 @@
         </h1>
         <p class="lead">Um lugar para empreendedores encontrarem propósito, direção e uma comunidade que coloca Jesus no centro de cada decisão.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#missao">Conheça a missão <span>↓</span></a>
-          <a class="button partner-button" href="/cadastro.html">Ser Parceiro <span>↗</span></a>
+          <a class="button primary" href="#missao">Conheça a missão <span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(90 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></a>
+          <a class="button partner-button" href="/cadastro.html">Ser Parceiro <span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></a>
         </div>
       </div>
 
@@ -134,7 +135,7 @@
     <section class="movement" id="movimento">
       <div class="movement-heading reveal">
         <div><div class="section-label">04 — Um lugar de conexão</div><h2>Histórias reais.<br><span>Encontros que movem.</span></h2></div>
-        <a class="round-link" href="https://www.instagram.com/afontedoempreendedor_/" target="_blank" rel="noopener" aria-label="Ver perfil no Instagram"><span>↗</span><small>VER NO<br>INSTAGRAM</small></a>
+        <a class="round-link" href="https://www.instagram.com/afontedoempreendedor_/" target="_blank" rel="noopener" aria-label="Ver perfil no Instagram"><span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span><small>VER NO<br>INSTAGRAM</small></a>
       </div>
       <div class="gallery">
         <figure class="gallery-card card-one reveal"><img src="assets/encontro-03-clean.png" alt="Detalhe do caderno no encontro A Fonte do Empreendedor"></figure>
@@ -157,16 +158,16 @@
         <div class="section-label">06 — Parceiros</div>
         <h2>Boas conexões ampliam o <em>propósito.</em></h2>
         <p>Construímos pontes com quem acredita em empreendedores mais conscientes, negócios saudáveis e Jesus no centro de cada decisão.</p>
-        <a class="button partner-button" href="/cadastro.html">Ser Parceiro <span>↗</span></a>
+        <a class="button partner-button" href="/cadastro.html">Ser Parceiro <span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></a>
       </div>
-      <div class="pillar-carousel-controls" aria-label="Navegar pelos tipos de parceiros"><div><button type="button" data-pillar-prev aria-label="Perfil anterior">←</button><button type="button" data-pillar-next aria-label="Próximo perfil">→</button></div></div>
+      <div class="pillar-carousel-controls" aria-label="Navegar pelos tipos de parceiros"><div><button type="button" data-pillar-prev aria-label="Perfil anterior"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(180 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></button><button type="button" data-pillar-next aria-label="Próximo perfil"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(0 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></button></div></div>
       <div class="partner-grid">
         <article class="partner-card reveal"><span class="partner-number">01</span><div class="partner-icon">✦</div><h3>Igrejas e comunidades</h3><p>Ambientes que acolhem, conectam e fortalecem empreendedores em sua jornada.</p></article>
         <article class="partner-card reveal"><span class="partner-number">02</span><div class="partner-icon">◎</div><h3>Empresas com propósito</h3><p>Negócios que desejam gerar impacto sem abrir mão de valores e da essência.</p></article>
-        <article class="partner-card reveal"><span class="partner-number">03</span><div class="partner-icon">↗</div><h3>Mentores e especialistas</h3><p>Profissionais dispostos a compartilhar conhecimento, direção e experiência.</p></article>
+        <article class="partner-card reveal"><span class="partner-number">03</span><div class="partner-icon"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></div><h3>Mentores e especialistas</h3><p>Profissionais dispostos a compartilhar conhecimento, direção e experiência.</p></article>
       </div>
       <div class="partner-showcase reveal">
-        <div class="showcase-head"><div><small>QUEM CAMINHA CONOSCO</small><h3>Conheça nossos parceiros.</h3></div><div><button type="button" data-partner-prev aria-label="Parceiro anterior">←</button><button type="button" data-partner-next aria-label="Próximo parceiro">→</button></div></div>
+        <div class="showcase-head"><div><small>QUEM CAMINHA CONOSCO</small><h3>Conheça nossos parceiros.</h3></div><div><button type="button" data-partner-prev aria-label="Parceiro anterior"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(180 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></button><button type="button" data-partner-next aria-label="Próximo parceiro"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(0 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></button></div></div>
         <div class="public-partner-viewport"><div class="public-partner-track" data-public-partners><article class="public-partner-empty">Os novos parceiros aparecerão aqui.</article></div></div>
       </div>
     </section>
@@ -185,14 +186,14 @@
         </div>
         <div class="carousel-controls">
           <div class="carousel-arrows">
-            <button class="carousel-prev" type="button" aria-label="Depoimento anterior">←</button>
-            <button class="carousel-next" type="button" aria-label="Próximo depoimento">→</button>
+            <button class="carousel-prev" type="button" aria-label="Depoimento anterior"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(180 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></button>
+            <button class="carousel-next" type="button" aria-label="Próximo depoimento"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(0 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></button>
           </div>
           <div class="carousel-dots" aria-label="Escolher depoimento"></div>
           <div class="carousel-count" aria-live="polite"><span>00</span> / 00</div>
         </div>
       </div>
-      <a class="story-cta reveal" href="https://www.instagram.com/afontedoempreendedor_/" target="_blank" rel="noopener"><span>Compartilhe sua história</span><strong>↗</strong></a>
+      <a class="story-cta reveal" href="https://www.instagram.com/afontedoempreendedor_/" target="_blank" rel="noopener"><span>Compartilhe sua história</span><strong><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></strong></a>
     </section>
 
     <section class="final-cta">
@@ -201,7 +202,7 @@
         <p class="eyebrow"><span></span> Sua jornada pode começar aqui</p>
         <h2>Volte para<br>a <em>Fonte.</em></h2>
         <p>Você não precisa construir sozinho. Faça parte de uma comunidade que acredita no seu chamado e caminha na mesma direção.</p>
-        <div class="final-actions"><a class="button primary" href="https://www.instagram.com/afontedoempreendedor_/" target="_blank" rel="noopener">Siga e faça parte <span>↗</span></a><a class="button partner-button" href="/cadastro.html">Ser Parceiro <span>↗</span></a></div>
+        <div class="final-actions"><a class="button primary" href="https://www.instagram.com/afontedoempreendedor_/" target="_blank" rel="noopener">Siga e faça parte <span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></a><a class="button partner-button" href="/cadastro.html">Ser Parceiro <span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></span></a></div>
       </div>
     </section>
   </main>
@@ -209,7 +210,7 @@
   <footer>
     <a class="brand footer-brand" href="#inicio"><img class="brand-logo" src="assets/logo-oficial.png" alt="Logo oficial A Fonte Empreendedores"><span>A Fonte<br><small>do Empreendedor</small></span></a>
     <p>Jesus é a fonte que sua empresa precisa.</p>
-    <a href="https://www.instagram.com/afontedoempreendedor_/" target="_blank" rel="noopener">@afontedoempreendedor_ ↗</a>
+    <a href="https://www.instagram.com/afontedoempreendedor_/" target="_blank" rel="noopener">@afontedoempreendedor_ <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.14em;pointer-events:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M2 12h20m-8-8 8 8-8 8"/></svg></a>
   </footer>
 
   <script src="assets/logo-fit.js" defer></script>

@@ -1,6 +1,7 @@
-import * as THREE from 'three';
+
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+import('three').then(THREE=>{
 const canvas = document.querySelector('#three-stage');
 const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
@@ -32,6 +33,8 @@ function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMa
 addEventListener('resize',resize);resize();
 function tick(t){particles.rotation.y += (px+scrollProgress*.7-particles.rotation.y)*.025;particles.rotation.x += (-py-particles.rotation.x)*.025;if(!reduced){particles.rotation.z=t*.000018;ring.rotation.y=t*.00011;ring.rotation.z=-t*.00007}ring.position.y=.2-scrollProgress*2.4;renderer.render(scene,camera);requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
+
+}).catch(()=>document.querySelector('#three-stage')?.remove());
 
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.18});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
@@ -128,10 +131,20 @@ if(accessTrigger&&accessModal){
     accessStatus.textContent='';
     accessModal.querySelector('input[name="login"]').focus();
   });
-  accessForm.addEventListener('submit',event=>{
+  accessForm.addEventListener('submit',async event=>{
     event.preventDefault();
     if(accessForm.dataset.mode==='reset'){
-      accessStatus.textContent='A redefinição por e-mail será ativada na próxima etapa de integração.';
+      const button=accessForm.querySelector('.access-submit');
+      button.disabled=true;
+      resetLink.hidden=true;
+      submitLabel.textContent='Enviando…';
+      accessStatus.textContent='';
+      try{
+        const response=await fetch('/api/password-reset',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({login:accessForm.elements.login.value.trim()})});
+        accessStatus.textContent=(await response.json()).message;
+      }catch{accessStatus.textContent='Não foi possível solicitar o link. Tente novamente.'}
+      finally{button.disabled=false;resetLink.hidden=false;submitLabel.textContent='Enviar instruções'}
       return;
     }
     const submitButton=accessForm.querySelector('.access-submit');

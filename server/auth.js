@@ -112,7 +112,7 @@ function secret(){
 function signature(value){return createHmac('sha256',secret()).update(value).digest('base64url')}
 
 export function createSession(user){
-  const payload=Buffer.from(JSON.stringify({sub:user.id,login:user.login,role:user.role,exp:Math.floor(Date.now()/1000)+SESSION_SECONDS})).toString('base64url');
+  const payload=Buffer.from(JSON.stringify({sub:user.id,login:user.login,role:user.role,v:user.session_version??0,exp:Math.floor(Date.now()/1000)+SESSION_SECONDS})).toString('base64url');
   return `${payload}.${signature(payload)}`;
 }
 
@@ -131,8 +131,8 @@ export function readSession(request){
 export async function authenticatedUser(request,sql){
   const session=readSession(request);
   if(!session)return null;
-  const [user]=await sql`SELECT id, login, email, role, active FROM app_users WHERE id=${session.sub} LIMIT 1`;
-  return user?.active?user:null;
+  const [user]=await sql`SELECT id, login, email, role, active, to_jsonb(app_users)->>'session_version' AS version FROM app_users WHERE id=${session.sub} LIMIT 1`;
+  return user?.active && Number(user.version)===(session.v??0)?user:null;
 }
 
 export function sessionCookie(token){return `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_SECONDS}`}

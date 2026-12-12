@@ -10,14 +10,14 @@ export async function POST(request){
 
     const sql=database();
     await ensureUsersTable(sql);
-    let [user]=await sql`SELECT id, login, password_hash, role, active FROM app_users WHERE LOWER(login)=LOWER(${login}) OR LOWER(email)=LOWER(${login}) LIMIT 1`;
+    let [user]=await sql`SELECT id, login, password_hash, role, active, COALESCE((to_jsonb(app_users)->>'session_version')::int,0) AS session_version FROM app_users WHERE LOWER(login)=LOWER(${login}) OR LOWER(email)=LOWER(${login}) LIMIT 1`;
 
     const adminLogin=String(process.env.ADMIN_USERNAME||'admin_fonte').trim().toLowerCase();
     if(!user&&login===adminLogin&&process.env.ADMIN_PASSWORD&&password===process.env.ADMIN_PASSWORD){
       const id=randomUUID();
       const passwordHash=hashPassword(password);
       await sql`INSERT INTO app_users (id, login, password_hash, role) VALUES (${id}, ${adminLogin}, ${passwordHash}, 'admin') ON CONFLICT (login) DO NOTHING`;
-      [user]=await sql`SELECT id, login, password_hash, role, active FROM app_users WHERE LOWER(login)=LOWER(${adminLogin}) LIMIT 1`;
+      [user]=await sql`SELECT id, login, password_hash, role, active, COALESCE((to_jsonb(app_users)->>'session_version')::int,0) AS session_version FROM app_users WHERE LOWER(login)=LOWER(${adminLogin}) LIMIT 1`;
     }
 
     if(!user||!user.active||!verifyPassword(password,user.password_hash))return json({message:'Usuário ou senha inválidos.'},401);
